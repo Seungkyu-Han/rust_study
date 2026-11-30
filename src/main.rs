@@ -1,12 +1,9 @@
-use std::fs;
-use std::io;
+use std::env;
 
-fn main() -> io::Result<()> {
-    let contents = fs::read_to_string("story.txt")?;
+fn main() {
+    let args = env::args();
 
-    for line in contents.lines() {
-        println!("{line}");
+    for arg in args {
+        println!("{arg}");
     }
-
-    Ok(())
 }
